@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Dasar-Dasar Desain Komunikasi Visual</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            color: #333;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .name-input-section {
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .question-section {
+            display: none;
+        }
+
+        .question-counter {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .question {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .options {
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .result-section {
+            display: none;
+            text-align: center;
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .score.excellent {
+            color: #10b981;
+        }
+
+        .score.good {
+            color: #3b82f6;
+        }
+
+        .score.fair {
+            color: #f59e0b;
+        }
+
+        .score.poor {
+            color: #ef4444;
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.show {
+            display: block !important;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .student-list {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .student-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .student-item:last-child {
+            border-bottom: none;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .student-score {
+            font-weight: 700;
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .mode-toggle {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .toggle-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .quiz-card {
+                padding: 25px;
+            }
+
+            .title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="quiz-card">
+            <div class="mode-toggle">
+                <button class="toggle-btn" onclick="showStudentMode()">Mode Siswa</button>
+                <button class="toggle-btn" onclick="showAdminLogin()">Mode Admin</button>
+            </div>
+
+            <!-- Student Mode -->
+            <div id="studentMode">
+                <div class="header">
+                    <h1 class="title">Kuis DKV</h1>
+                    <p class="subtitle">Kelas X — Dasar-Dasar Desain Komunikasi Visual</p>
+                    <p style="color: #888; font-size: 0.9rem;">Fotografi, Sketsa, Desain, dan Entrepreneurship</p>
+                </div>
+
+                <div id="nameSection" class="name-input-section">
+                    <div class="input-group">
+                        <label for="studentName">Masukkan Nama Lengkap:</label>
+                        <input type="text" id="studentName" placeholder="Contoh: Ahmad Rizki Pratama" required>
+                    </div>
+                    <button class="btn" onclick="startQuiz()">Mulai Kuis</button>
+                </div>
+
+                <div id="quizSection" class="question-section">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+
+                    <div class="question-counter">
+                        <span id="currentQuestion">1</span> dari <span id="totalQuestions">10</span>
+                    </div>
+
+                    <div class="question" id="questionText"></div>
+
+                    <div class="options" id="optionsContainer"></div>
+
+                    <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Selanjutnya</button>
+                </div>
+
+                <div id="resultSection" class="result-section">
+                    <div class="score" id="finalScore"></div>
+                    <h3 id="resultMessage"></h3>
+                    <p id="resultDetail"></p>
+                    <button class="btn" onclick="restartQuiz()">Ulangi Kuis</button>
+                </div>
+            </div>
+
+            <!-- Admin Login -->
+            <div id="adminLogin" style="display: none;">
+                <div class="header">
+                    <h2 class="title">Admin Login</h2>
+                </div>
+                <div class="input-group">
+                    <label for="adminPassword">Password Admin:</label>
+                    <input type="password" id="adminPassword" placeholder="Masukkan password">
+                </div>
+                <button class="btn" onclick="loginAdmin()">Login</button>
+                <button class="btn btn-secondary" onclick="showStudentMode()">Kembali</button>
+            </div>
+
+            <!-- Admin Panel -->
+            <div id="adminPanel" class="admin-section">
+                <div class="admin-header">
+                    <h2 class="title">Panel Admin</h2>
+                    <button class="btn btn-secondary" onclick="logoutAdmin()">Logout</button>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3>Data Peserta Kuis</h3>
+                    <p style="color: #666;">Total peserta: <span id="totalParticipants">0</span></p>
+                </div>
+
+                <div class="student-list" id="studentResults">
+                    <div style="padding: 40px; text-align: center; color: #666;">
+                        Belum ada data peserta kuis
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-secondary" onclick="clearAllData()">Hapus Semua Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data
+        const questions = [
+            {
+                question: "Apa yang dimaksud dengan Desain Komunikasi Visual?",
+                options: [
+                    "Proses menciptakan produk digital",
+                    "Proses menyampaikan pesan melalui elemen visual",
+                    "Proses menggambar bebas",
+                    "Proses membuat karya tiga dimensi"
+                ],
+                correct: 1
+            },
+            {
+                question: "Unsur paling penting dalam fotografi adalah…",
+                options: [
+                    "Warna dan teks",
+                    "Cahaya dan komposisi",
+                    "Gambar dan tulisan",
+                    "Alat dan media"
+                ],
+                correct: 1
+            },
+            {
+                question: "Teknik menggambar bentuk secara cepat untuk menangkap ide disebut…",
+                options: [
+                    "Sketsa",
+                    "Karikatur",
+                    "Poster",
+                    "Lukisan"
+                ],
+                correct: 0
+            },
+            {
+                question: "Dalam fotografi, istilah \"exposure\" mengacu pada…",
+                options: [
+                    "Penggunaan lensa",
+                    "Pencahayaan pada sensor kamera",
+                    "Pengaturan warna",
+                    "Jarak fokus"
+                ],
+                correct: 1
+            },
+            {
+                question: "Tujuan utama desain komunikasi visual adalah…",
+                options: [
+                    "Menyampaikan pesan secara efektif dan estetis",
+                    "Menambah nilai ekonomi",
+                    "Meningkatkan kemampuan menggambar",
+                    "Membuat media promosi"
+                ],
+                correct: 0
+            },
+            {
+                question: "Wirausaha dalam bidang desain disebut juga dengan istilah…",
+                options: [
+                    "Desainer freelance",
+                    "Visualpreneur",
+                    "Art director",
+                    "Manajer desain"
+                ],
+                correct: 1
+            },
+            {
+                question: "Prinsip dasar dalam membuat sketsa adalah…",
+                options: [
+                    "Detail sempurna",
+                    "Garis kasar dan spontan",
+                    "Warna cerah",
+                    "Simetris dan rumit"
+                ],
+                correct: 1
+            },
+            {
+                question: "Salah satu jenis fotografi yang menonjolkan ekspresi wajah adalah…",
+                options: [
+                    "Landscape",
+                    "Potret",
+                    "Makro",
+                    "Dokumenter"
+                ],
+                correct: 1
+            },
+            {
+                question: "Dalam desain, \"komposisi\" berarti…",
+                options: [
+                    "Perpaduan warna dan teks",
+                    "Pengaturan elemen visual agar seimbang dan harmonis",
+                    "Proses pencetakan desain",
+                    "Jenis huruf dalam desain"
+                ],
+                correct: 1
+            },
+            {
+                question: "Seorang desainer muda yang membuka usaha jasa desain termasuk contoh penerapan…",
+                options: [
+                    "Etika kerja",
+                    "Entrepreneurship",
+                    "Inovasi",
+                    "Desain digital"
+                ],
+                correct: 1
+            }
+        ];
+
+        // Game state
+        let currentQuestionIndex = 0;
+        let selectedAnswer = null;
+        let score = 0;
+        let studentName = '';
+        let quizResults = JSON.parse(localStorage.getItem('quizResults')) || [];
+
+        function showStudentMode() {
+            document.getElementById('studentMode').style.display = 'block';
+            document.getElementById('adminLogin').style.display = 'none';
+            const adminPanel = document.getElementById('adminPanel');
+            adminPanel.style.display = 'none';
+            adminPanel.classList.remove('show');
+        }
+
+        function showAdminLogin() {
+            document.getElementById('studentMode').style.display = 'none';
+            document.getElementById('adminLogin').style.display = 'block';
+            const adminPanel = document.getElementById('adminPanel');
+            adminPanel.style.display = 'none';
+            adminPanel.classList.remove('show');
+        }
+
+        function loginAdmin() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === '11022007') {
+                document.getElementById('studentMode').style.display = 'none';
+                document.getElementById('adminLogin').style.display = 'none';
+                const adminPanel = document.getElementById('adminPanel');
+                adminPanel.style.display = 'block';
+                adminPanel.classList.add('show');
+                loadAdminData();
+            } else {
+                alert('Password salah!');
+                document.getElementById('adminPassword').value = '';
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('adminPassword').value = '';
+            const adminPanel = document.getElementById('adminPanel');
+            adminPanel.style.display = 'none';
+            adminPanel.classList.remove('show');
+            showStudentMode();
+        }
+
+        function startQuiz() {
+            studentName = document.getElementById('studentName').value.trim();
+            if (!studentName) {
+                alert('Silakan masukkan nama lengkap Anda!');
+                return;
+            }
+
+            document.getElementById('nameSection').style.display = 'none';
+            document.getElementById('quizSection').style.display = 'block';
+
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedAnswer = null;
+
+            document.getElementById('totalQuestions').textContent = questions.length;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = questions[currentQuestionIndex];
+
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('questionText').textContent = question.question;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = `${String.fromCharCode(97 + index)}. ${option}`;
+                optionDiv.onclick = () => selectOption(index, optionDiv);
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            updateProgress();
+            document.getElementById('nextBtn').disabled = true;
+            selectedAnswer = null;
+        }
+
+        function selectOption(index, element) {
+            // Remove previous selection
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+
+            // Add selection to clicked option
+            element.classList.add('selected');
+            selectedAnswer = index;
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (selectedAnswer === null) return;
+
+            // Check if answer is correct
+            if (selectedAnswer === questions[currentQuestionIndex].correct) {
+                score++;
+            }
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function showResults() {
+            document.getElementById('quizSection').style.display = 'none';
+            document.getElementById('resultSection').style.display = 'block';
+
+            const percentage = Math.round((score / questions.length) * 100);
+            const finalScoreElement = document.getElementById('finalScore');
+            const resultMessage = document.getElementById('resultMessage');
+            const resultDetail = document.getElementById('resultDetail');
+
+            finalScoreElement.textContent = `${percentage}%`;
+            resultDetail.textContent = `Anda menjawab ${score} dari ${questions.length} soal dengan benar.`;
+
+            // Determine grade and message
+            let grade, message, className;
+            if (percentage >= 90) {
+                grade = 'A';
+                message = 'Luar Biasa!';
+                className = 'excellent';
+            } else if (percentage >= 80) {
+                grade = 'B';
+                message = 'Bagus Sekali!';
+                className = 'good';
+            } else if (percentage >= 70) {
+                grade = 'C';
+                message = 'Cukup Baik!';
+                className = 'fair';
+            } else {
+                grade = 'D';
+                message = 'Perlu Belajar Lagi!';
+                className = 'poor';
+            }
+
+            finalScoreElement.className = `score ${className}`;
+            resultMessage.textContent = `${message} (Nilai: ${grade})`;
+
+            // Save result
+            const result = {
+                name: studentName,
+                score: score,
+                percentage: percentage,
+                grade: grade,
+                date: new Date().toLocaleString('id-ID')
+            };
+
+            quizResults.push(result);
+            localStorage.setItem('quizResults', JSON.stringify(quizResults));
+        }
+
+        function restartQuiz() {
+            document.getElementById('resultSection').style.display = 'none';
+            document.getElementById('nameSection').style.display = 'block';
+            document.getElementById('studentName').value = '';
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedAnswer = null;
+            studentName = '';
+        }
+
+        function loadAdminData() {
+            const results = JSON.parse(localStorage.getItem('quizResults')) || [];
+            const container = document.getElementById('studentResults');
+            const totalElement = document.getElementById('totalParticipants');
+
+            totalElement.textContent = results.length;
+
+            if (results.length === 0) {
+                container.innerHTML = '<div style="padding: 40px; text-align: center; color: #666;">Belum ada data peserta kuis</div>';
+                return;
+            }
+
+            container.innerHTML = '';
+
+            results.forEach((result, index) => {
+                const item = document.createElement('div');
+                item.className = 'student-item';
+
+                let scoreColor;
+                if (result.percentage >= 90) scoreColor = '#10b981';
+                else if (result.percentage >= 80) scoreColor = '#3b82f6';
+                else if (result.percentage >= 70) scoreColor = '#f59e0b';
+                else scoreColor = '#ef4444';
+
+                item.innerHTML = `
+                    <div>
+                        <div class="student-name">${result.name}</div>
+                        <div style="font-size: 0.9rem; color: #666;">${result.date}</div>
+                    </div>
+                    <div class="student-score" style="background-color: ${scoreColor};">
+                        ${result.percentage}% (${result.grade})
+                    </div>
+                `;
+
+                container.appendChild(item);
+            });
+        }
+
+        function clearAllData() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua data peserta kuis?')) {
+                localStorage.removeItem('quizResults');
+                quizResults = [];
+                loadAdminData();
+            }
+        }
+
+        // Initialize
+        showStudentMode();
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'99400003d4006cec',t:'MTc2MTM3NzMzNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
